@@ -1,14 +1,14 @@
 # Journal de la séance 1 : HTML, CSS et Bootstrap
 
-| | |
-|---|---|
-| **Numéro ETU** | |
-| **Nom et prénom** | |
-| **Date** | |
-| **Durée réelle** | |
-| **Dépôt public** | |
-| **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** | |
+|                          |                                                |
+| ------------------------ | ---------------------------------------------- |
+| **Numéro ETU**           | ETU003132                                      |
+| **Nom et prénom**        | RAHAJRIJAONA Mir                               |
+| **Date**                 | 21/12/2026                                     |
+| **Durée réelle**         | 2h15                                           |
+| **Dépôt public**         | <https://github.com/MirT3050D/remise_a_niveau> |
+| **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md`       |
+| **Dernier commit**       |                                                |
 
 ---
 
@@ -31,21 +31,21 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
-|---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
-| | 6 | | | |
+| ----- | ------ | ----------------- | --------------------- | ---------------- |
+|       | 1      |                   |                       |                  |
+|       | 2      |                   |                       |                  |
+|       | 3      |                   |                       |                  |
+|       | 4      |                   |                       |                  |
+|       | 5      |                   |                       |                  |
+|       | 6      |                   |                       |                  |
 
 ### Questions posées par le TP
 
-**Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
+**Partie 1 : à quoi sert&#x20;**`meta viewport`**&#x20;? Pourquoi séparer&#x20;**`thead`**&#x20;et&#x20;**`tbody`**&#x20;?**
 
 > Réponse :
 
-**Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
+**Partie 2 : quelle différence entre&#x20;**`id`**&#x20;et&#x20;**`name`**&#x20;? Laquelle servira à PHP ?**
 
 > Réponse :
 
@@ -86,8 +86,8 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 ## 4. Erreurs et corrections
 
 | Symptôme ou message | Cause trouvée | Correction | Comment l'éviter |
-|---|---|---|---|
-| | | | |
+| ------------------- | ------------- | ---------- | ---------------- |
+|                     |               |            |                  |
 
 ---
 
@@ -100,12 +100,12 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 Pour le défi C (Tailwind), complétez la comparaison :
 
-| Critère | Bootstrap | Tailwind |
-|---|---|---|
-| Nombre de classes sur la page liste | | |
-| Lisibilité du HTML | | |
-| Rapidité pour obtenir un premier résultat | | |
-| Liberté de personnalisation | | |
+| Critère                                   | Bootstrap | Tailwind |
+| ----------------------------------------- | --------- | -------- |
+| Nombre de classes sur la page liste       |           |          |
+| Lisibilité du HTML                        |           |          |
+| Rapidité pour obtenir un premier résultat |           |          |
+| Liberté de personnalisation               |           |          |
 
 ---
 
@@ -113,27 +113,27 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 **1. Quatre balises sémantiques de structure et leur rôle**
 
-> 
+>
 
-**2. Pourquoi associer `label` et champ avec `for` et `id` ?**
+**2. Pourquoi associer&#x20;**`label`**&#x20;et champ avec&#x20;**`for`**&#x20;et&#x20;**`id`**&#x20;?**
 
-> 
+>
 
-**3. Effet de `col-md-6` à 500 px, puis à 900 px**
+**3. Effet de&#x20;**`col-md-6`**&#x20;à 500 px, puis à 900 px**
 
-> 
+>
 
-**4. Différence entre `container` et `container-fluid`**
+**4. Différence entre&#x20;**`container`**&#x20;et&#x20;**`container-fluid`
 
-> 
+>
 
-**5. Priorité entre `style.css` et Bootstrap pour une même propriété**
+**5. Priorité entre&#x20;**`style.css`**&#x20;et Bootstrap pour une même propriété**
 
-> 
+>
 
 **6. Intérêt et coût d'un framework CSS**
 
-> 
+>
 
 ---
 
