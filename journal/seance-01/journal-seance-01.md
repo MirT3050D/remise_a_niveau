@@ -5,7 +5,7 @@
 | **Numéro ETU**           | ETU003132                                      |
 | **Nom et prénom**        | RAHAJRIJAONA Mir                               |
 | **Date**                 | 21/12/2026                                     |
-| **Durée réelle**         | 2h15                                           |
+| **Durée réelle**         | 7h                                             |
 | **Dépôt public**         | <https://github.com/MirT3050D/remise_a_niveau> |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md`       |
 | **Dernier commit**       |                                                |
@@ -130,10 +130,10 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ## 5. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-01/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : D
+- **Démarche suivie** : Lancer le test d'accessibilité dans lighthouse. Réperer et analyses les failles écrites, dans mon cas c'était un manque de contraste et de taille. Résoudre ces problème : changer la couleur pour avoir un meilleur contraste, agrandir le bouttons pou avoir résoudre le problème de taille
+- **Résultat** (captures dans `journal/seance-01/captures/`) : lighthouse.png
+- **Limites constatées** : Parfois les suggestions de coorection semble pas vraiment corespondre au besoin réel
 
 Pour le défi C (Tailwind), complétez la comparaison :
 
@@ -196,9 +196,9 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 ## 8. Liste de contrôle avant rendu
 
-- [ ] Pages validées sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-01/` du dépôt public
-- [ ] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
-- [ ] Sources placées dans `seance-01/`, commits poussés
-- [ ] Tag `seance-01` créé et poussé
+- [x] Pages validées sans erreur
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-01/` du dépôt public
+- [x] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
+- [x] Sources placées dans `seance-01/`, commits poussés
+- [x] Tag `seance-01` créé et poussé
