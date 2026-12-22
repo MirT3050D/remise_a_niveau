@@ -102,13 +102,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
+- **Partie / niveau** : Partie 1 (1.1, 1.2, 1.3) et Partie 2, niveau 1 (guidé)
+- **Essai seul avant le prompt** (durée, résultat) : Partie 1.1 (`schema.sql`) complétée (4 trous corrects, 1 erreur sur `FOREIGN KEY` au lieu de `REFERENCES`). Parties 1.2 (`inc/db.php`), 1.3 (`init.php`) et 2 (`list.php`) non résolues.
+- **Prompt envoyé** : « Je suis actuellement à la partie 1 où je dois compléter les trous, et pour la partie 1, j'ai fini, mais corrige moi si j'ai eu faux, et pour la partie 2, je ne connais vraiment pas les réponses (TP-seance-02-php-sqlite.md), peux-tu m'aider pour cela ? »
+- **Réponse retenue** (résumé) : Correction de `schema.sql` (`REFERENCES equipements(id)` au lieu de `FOREIGN KEY equipements (id)`). Explication des trous pour `inc/db.php` (`sqlite`, `ERRMODE_EXCEPTION`, `FETCH_ASSOC`), `init.php` (`exec`, `fetchColumn`) et `list.php` (`query`, `fetchAll`, `e`, `e`, `etat`). Remarque sur les liens `.list` à remplacer par `.php` dans `list.php`.
 - **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : À faire après mise à jour des fichiers et exécution de `php init.php`
+- **Apprentissage** (une phrase, avec vos mots) : *(à compléter)*
 
 ### Échange n° 2
 
