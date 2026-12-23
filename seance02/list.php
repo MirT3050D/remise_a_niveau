@@ -30,7 +30,7 @@ function getEtat(string $etat)
     <header>
         <nav class="navbar navbar-expand-lg bg-body-tertiary">
             <div class="container-fluid bg-light bg-gradient text-dark">
-                <a href="index.list" class="navbar-brand">Prêt de matériel</a>
+                <a href="index.php" class="navbar-brand">Prêt de matériel</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                     data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
                     aria-expanded="false" aria-label="Toggle navigation">
@@ -39,13 +39,13 @@ function getEtat(string $etat)
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li class="nav-item">
-                            <a class="nav-link" href="index.list">Accueil</a>
+                            <a class="nav-link" href="index.php">Accueil</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="list.list">Équipements</a>
+                            <a class="nav-link active" aria-current="page" href="list.php">Équipements</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="formulaire.list">Nouveau prêt</a>
+                            <a class="nav-link" href="traitement-formulaire.php">Nouveau prêt</a>
                         </li>
                     </ul>
                 </div>

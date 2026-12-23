@@ -1,3 +1,17 @@
+<?php
+require __DIR__ . '/inc/db.php';
+function getAllEquipement()
+{
+    $pdo = connecter();
+    $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchall();
+    return $equipements;
+}
+$equipement = getAllEquipement();
+$id_equippement = -1;
+if (isset($_GET['id_equipement'])) {
+    $id_equippement = (int) $_GET['id_equipement'];
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -28,7 +42,8 @@
                             <a class="nav-link" href="list.php">Équipements</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="formulaire.php">Nouveau prêt</a>
+                            <a class="nav-link active" aria-current="page" href="traitement-formulaire.php">Nouveau
+                                prêt</a>
                         </li>
                     </ul>
                 </div>
@@ -37,13 +52,27 @@
     </header>
 
     <main class="">
+        <div>
+            <?php
+            if (isset($_GET['error'])) {
+                ?>
+                <p class="text  -danger">
+                    <?php echo ($_GET['error']); ?>
+                </p>
+            <?php } elseif (isset($_GET['success'])) {
+                ?>
+                <p class="text-success">
+                    <?php echo ($_GET['success']); ?>
+                </p>
+            <?php } ?>
+        </div>
         <h2>Nouveau prêt</h2>
-        <form action="#" method="post" class="">
+        <form action="traitement-formulaire.php" method="post" class="">
             <div class="d-flex flex-column row-gap-3 align-items-center float">
                 <div class="col-6 d-flex flex-row">
                     <label class="col-sm-3 col-form-label" for="emprunteur">Nom de l'emprunteur</label>
                     <div class="col-10">
-                        <input class="form-control" type="text" id="emprunteur" name="emprunteur" required>
+                        <input class="form-control" type="text" id="emprunteur" name="nom" required>
                     </div>
                 </div>
                 <div class="col-6 d-flex flex-row">
@@ -56,10 +85,14 @@
                     <label class="col-sm-3 col-form-label" for="equipement">Équipement</label>
                     <div class="col-10">
                         <select class="form-select form-select-mb mb-3" id="equipement" name="equipement">
-                            <option value="VP-001">Vidéoprojecteur</option>
-                            <option value="VP-002">Câble HDMI</option>
-                            <option value="VP-003">Micro</option>
-                            <option value="VP-004">Enceinte Son</option>
+                            <?php
+                            for ($i = 0; $i < count($equipement); $i++) { ?>
+                                <option <?php if ($id_equippement != -1 && $id_equippement == $i) {
+                                    echo ('selected');
+                                } ?> value=<?php echo ($equipement[$i]['id']); ?>>
+                                    <?php echo ($equipement[$i]['designation']); ?>
+                                </option>
+                            <?php } ?>
                         </select>
                     </div>
                 </div>
