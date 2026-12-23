@@ -1,3 +1,20 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchall();
+function getEtat(string $etat)
+{
+    if ($etat == "Disponible") {
+        return '<span class="badge text-bg-info">' . $etat . '</span>';
+    } else if ($etat == "Prêté") {
+        return '<span class="badge text-bg-warning">' . $etat . '</span>';
+    } else {
+        return '<span class="badge text-bg-danger">' . $etat . '</span>';
+    }
+}
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -47,49 +64,17 @@
                     <th>Action</th>
                 </tr>
             </thead>
+
             <tbody>
-                <tr>
-                    <td>VP-001</td>
-                    <td>Vidéoprojecteur</td>
-                    <td>
-                        <span class="badge text-bg-info">En panne</span>
-                    </td>
-                    <td>
-                        <button type="button" class="btn btn-primary btn-sm">
-                            <a class="link-light" href="detail.list">Voir</a>
-                        </button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>VP-002</td>
-                    <td>Câble HDMI</td>
-                    <td>
-                        <span class="badge text-bg-danger">En panne</span>
-                    </td>
-                    <td>
-                        <button type="button" class="btn btn-primary btn-sm">Voir</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>VP-003</td>
-                    <td>Micro</td>
-                    <td>
-                        <span class="badge text-bg-danger">En panne</span>
-                    </td>
-                    <td>
-                        <button type="button" class="btn btn-primary btn-sm">Voir</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>VP-004</td>
-                    <td>Enceinte son</td>
-                    <td>
-                        <span class="badge text-bg-warning">Prêté</span>
-                    </td>
-                    <td>
-                        <button type="button" class="btn btn-primary btn-sm">Voir</button>
-                    </td>
-                </tr>
+                <?php foreach ($equipements as $eq): ?>
+                    <tr>
+                        <td><?= e($eq['reference']) ?></td>
+                        <td><?= e($eq['designation']) ?></td>
+                        <td><?php echo (getEtat($eq['etat'])) ?></td>
+                        <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
             </tbody>
         </table>
     </main>
