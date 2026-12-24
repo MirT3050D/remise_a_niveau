@@ -28,7 +28,7 @@
                             <a class="nav-link active" aria-current="page" href="list.php">Équipements</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="traitement-formulaire.php">Nouveau prêt</a>
+                            <a class="nav-link" href="formulaire.php">Nouveau prêt</a>
                         </li>
                     </ul>
                 </div>
@@ -69,7 +69,7 @@
             </div>
             <div class="align-self-center d-grid gap-2 col-6 mx-auto">
                 <button class="btn btn-info">
-                    <a class="link-dark fs-3" href="traitement-formulaire.php">Emprunter</a>
+                    <a class="link-dark fs-3" href="formulaire.php">Emprunter</a>
                 </button>
             </div>
         </div>
