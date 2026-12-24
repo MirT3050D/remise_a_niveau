@@ -184,7 +184,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <select class="form-select form-select-mb mb-3" id="equipement" name="equipement">
                             <?php
                             for ($i = 0; $i < count($equipement); $i++) { ?>
-                                <option <?php if ($id_equippement != -1 && $id_equippement == $i) {
+                                <option <?php if ($id_equippement != -1 && $id_equippement - 1 == $i) {
                                     echo ('selected');
                                 } ?> value=<?php echo ($equipement[$i]['id']); ?>>
                                     <?php echo ($equipement[$i]['designation']); ?>
