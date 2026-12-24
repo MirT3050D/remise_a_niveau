@@ -140,6 +140,36 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** :
 - **Apprentissage** : *(à compléter)*
 
+### Échange n° 5
+
+- **Partie / niveau** : Partie 2 / Partie 6 (sécurité XSS), niveau 1–2
+- **Essai seul avant le prompt** :
+- **Prompt envoyé** : « C'est quoi l'échappement de l'affichage ? »
+- **Réponse retenue** : L'échappement HTML consiste à transformer les caractères spéciaux du HTML (`<`, `>`, `"`, `'`, `&`) en entités inoffensives (`&lt;`, `&gt;`, `&quot;`, etc.) avant d'afficher une donnée dans la page, grâce à `htmlspecialchars()` (encapsulé dans la fonction `e()` de `inc/db.php`). Cela force le navigateur à afficher le texte tel quel au lieu de l'interpréter comme du code HTML/JavaScript, ce qui protège contre les failles XSS.
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** : *(à compléter)*
+
+### Échange n° 6
+
+- **Partie / niveau** : Partie 5 (factorisation avec `include`/`require`), niveau 2 (semi-guidé)
+- **Essai seul avant le prompt** : Déjà extrait `<header>` dans `inc/header.php` et `<footer>` dans `inc/footer.php`, avec `$titre` et `$pageActive` définis dans `list.php`, `detail.php` et `formulaire.php`.
+- **Prompt envoyé** : « Bon, peux-tu m'expliquer la partie 5 avec des exemples, car je ne comprends pas vraiment, par rapport à ce que j'ai fait ? »
+- **Réponse retenue** : Ce qui est déjà bon (extraction de `<header>` et `<footer>`, passage de `$titre` et `$pageActive`). Ce qui reste à corriger pour terminer la Partie 5 : (1) `<title>` est actuellement dans `<header>` (donc dans `<body>`) au lieu d'être dans `<head>` ; (2) `<!DOCTYPE html>`, `<head>`, les `<link>` CSS et la fin (`<script>` Bootstrap, `</body>`, `</html>`) sont encore dupliqués dans `list.php`, `detail.php` et `formulaire.php` — ils doivent passer dans `inc/header.php` et `inc/footer.php`. (3) `$filename = basename($_SERVER['SCRIPT_NAME']);` est devenu inutile dans `inc/header.php`, et `index.php` est encore vide.
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** : *(à compléter)*
+
+### Échange n° 7
+
+- **Partie / niveau** : Partie 6 (Expérience A : injection SQL, Expérience B : XSS), niveau 2 (semi-guidé)
+- **Essai seul avant le prompt** : Formulaire de recherche en GET et concaténation SQL déjà en place dans `list.php` (`rechercheDesignation`), `detail.php` affiche déjà `emprunteur` sans échappement.
+- **Prompt envoyé** : « et concernant la partie 6 »
+- **Réponse retenue** : Analyse de la Partie 6 sur le code existant : (A) dans `list.php`, la requête utilise des guillemets doubles (`"%$designation%"`), donc `' OR '1'='1` ne déclenche pas l'injection tel quel — il faut soit utiliser des apostrophes simples `'...'`, soit tester `" OR "1"="1`, puis corriger avec `prepare()`/`execute()`. (B) dans `detail.php`, `emprunteur` n'est pas échappé (faille XSS prête à être testée), mais dans `formulaire.php`, `savePret()` utilise encore une concaténation SQL : les apostrophes de `<script>alert('XSS')</script>` vont casser l'`INSERT` tant que `savePret()` n'est pas passé en requête préparée. Illustration concrète de la complémentarité entre requête préparée (protège la BDD) et échappement HTML `e()` (protège le navigateur).
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** : *(à compléter)*
+
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---

@@ -110,102 +110,88 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<?php
+// dans list.php
+$titre = 'Nouveau prêt';
+$pageActive = 'formulaire';
+require __DIR__ . '/inc/header.php';
+?>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="css/style.css" rel="stylesheet">
-</head>
-
-<body class="">
-    <?php
-    // dans list.php
-    $titre = 'Nouveau prêt';
-    $pageActive = 'formulaire';
-    require __DIR__ . '/inc/header.php';
-    ?>
-
-    <main class="">
-        <div>
-            <?php
-            if (isset($_GET['error'])) {
-                ?>
-                <p class="text  -danger">
-                    <?php echo ($_GET['error']); ?>
-                </p>
-            <?php } elseif (isset($_GET['success'])) {
-                ?>
-                <p class="text-success">
-                    <?php echo ($_GET['success']); ?>
-                </p>
-            <?php } ?>
-        </div>
-        <h2>Nouveau prêt</h2>
-        <form action="formulaire.php" method="post" class="">
-            <div class="d-flex flex-column row-gap-3 align-items-center float">
-                <div class="col-6 d-flex flex-row">
-                    <label class="col-sm-3 col-form-label" for="emprunteur">Nom de l'emprunteur</label>
-                    <div class="col-10">
-                        <input class="form-control" type="text" id="emprunteur" name="nom" required>
+<main class="">
+    <div>
+        <?php
+        if (isset($_GET['error'])) {
+            ?>
+            <p class="text  -danger">
+                <?php echo ($_GET['error']); ?>
+            </p>
+        <?php } elseif (isset($_GET['success'])) {
+            ?>
+            <p class="text-success">
+                <?php echo ($_GET['success']); ?>
+            </p>
+        <?php } ?>
+    </div>
+    <h2>Nouveau prêt</h2>
+    <form action="formulaire.php" method="post" class="">
+        <div class="d-flex flex-column row-gap-3 align-items-center float">
+            <div class="col-6 d-flex flex-row">
+                <label class="col-sm-3 col-form-label" for="emprunteur">Nom de l'emprunteur</label>
+                <div class="col-10">
+                    <input class="form-control" type="text" id="emprunteur" name="nom" required>
+                </div>
+            </div>
+            <div class="col-6 d-flex flex-row">
+                <label class="col-sm-3 col-form-label" for="email">E-mail</label>
+                <div class="col-10">
+                    <input class="form-control" type="email" id="email" name="email" required>
+                </div>
+            </div>
+            <div class="col-6 d-flex flex-row">
+                <label class="col-sm-3 col-form-label" for="equipement">Équipement</label>
+                <div class="col-10">
+                    <select class="form-select form-select-mb mb-3" id="equipement" name="equipement">
+                        <?php
+                        for ($i = 0; $i < count($equipement); $i++) { ?>
+                            <option <?php if ($id_equippement != -1 && $id_equippement - 1 == $i) {
+                                echo ('selected');
+                            } ?> value=<?php echo ($equipement[$i]['id']); ?>>
+                                <?php echo ($equipement[$i]['designation']); ?>
+                            </option>
+                        <?php } ?>
+                    </select>
+                </div>
+            </div>
+            <div class="col-6 d-flex flex-row justify-content-between">
+                <div class="col-6 d-flex flex-row justify-content-between">
+                    <label class="col-sm-4 col-form-label" for="date_sortie">Date de sortie</label>
+                    <div class="col-6">
+                        <input class="form-control" type="date" id="date_sortie" name="date_sortie" required>
                     </div>
                 </div>
-                <div class="col-6 d-flex flex-row">
-                    <label class="col-sm-3 col-form-label" for="email">E-mail</label>
-                    <div class="col-10">
-                        <input class="form-control" type="email" id="email" name="email" required>
-                    </div>
-                </div>
-                <div class="col-6 d-flex flex-row">
-                    <label class="col-sm-3 col-form-label" for="equipement">Équipement</label>
-                    <div class="col-10">
-                        <select class="form-select form-select-mb mb-3" id="equipement" name="equipement">
-                            <?php
-                            for ($i = 0; $i < count($equipement); $i++) { ?>
-                                <option <?php if ($id_equippement != -1 && $id_equippement - 1 == $i) {
-                                    echo ('selected');
-                                } ?> value=<?php echo ($equipement[$i]['id']); ?>>
-                                    <?php echo ($equipement[$i]['designation']); ?>
-                                </option>
-                            <?php } ?>
-                        </select>
-                    </div>
+                <div class="col-1">
+
                 </div>
                 <div class="col-6 d-flex flex-row justify-content-between">
-                    <div class="col-6 d-flex flex-row justify-content-between">
-                        <label class="col-sm-4 col-form-label" for="date_sortie">Date de sortie</label>
-                        <div class="col-6">
-                            <input class="form-control" type="date" id="date_sortie" name="date_sortie" required>
-                        </div>
-                    </div>
-                    <div class="col-1">
 
-                    </div>
-                    <div class="col-6 d-flex flex-row justify-content-between">
-
-                        <label class="col-sm-4 col-form-label" for="date_retour">Retour prévu</label>
-                        <div class="col-6">
-                            <input class="form-control" type="date" id="date_retour" name="date_retour" required>
-                        </div>
+                    <label class="col-sm-4 col-form-label" for="date_retour">Retour prévu</label>
+                    <div class="col-6">
+                        <input class="form-control" type="date" id="date_retour" name="date_retour" required>
                     </div>
                 </div>
-                <div class="col-6 d-flex flex-row">
-                    <label class="col-sm-3 col-form-label" for="remarques">Remarques</label>
-                    <div class="col-10">
-                        <textarea class="form-control" id="remarques" name="remarques" rows="3"></textarea>
-                    </div>
-                </div>
-                <button class="btn btn-primary" type="submit">Enregistrer le prêt</button>
-
             </div>
-        </form>
-    </main>
+            <div class="col-6 d-flex flex-row">
+                <label class="col-sm-3 col-form-label" for="remarques">Remarques</label>
+                <div class="col-10">
+                    <textarea class="form-control" id="remarques" name="remarques" rows="3"></textarea>
+                </div>
+            </div>
+            <button class="btn btn-primary" type="submit">Enregistrer le prêt</button>
 
-    <?php
-    include("inc/footer.php");
-    ?>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
+        </div>
+    </form>
+</main>
 
-</html>
+<?php
+include("inc/footer.php");
+?>
