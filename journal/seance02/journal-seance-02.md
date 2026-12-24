@@ -112,13 +112,33 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
+- **Partie / niveau** : Partie 5 (`inc/header.php`), niveau 2 (semi-guidé)
+- **Essai seul avant le prompt** : Utilisation de `basename(__FILE__)` dans `inc/header.php`, ce qui retournait toujours `header.php` au lieu du nom de la page appelante.
+- **Prompt envoyé** : « Regarde ce fichier (`inc/header.php`), j'ai mis le nom du fichier en echo, puis je le compare pour savoir le link active, maintenant, mon problème c'est que je l'utilise en include dans d'autres fichiers donc le nom du fichier sera toujours `header.php` mais non celui qui l'include, comment puis-je régler cela ? »
+- **Réponse retenue** : `__FILE__` désigne toujours le fichier où la constante est écrite (`header.php`). Deux solutions : (1) utiliser `basename($_SERVER['SCRIPT_NAME'])` qui retourne le script exécuté par le serveur, ou (2) définir une variable (ex. `$pageActive`) avant le `require`/`include` de `header.php` (utile aussi pour `detail.php` et le `<title>`). Retirer le `echo $filename;` de débogage.
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** : À tester dans le navigateur sur `index.php`, `list.php` et `formulaire.php`
+- **Apprentissage** : *(à compléter)*
+
+### Échange n° 3
+
+- **Partie / niveau** : Partie 5 (question du journal), niveau 2 (semi-guidé)
 - **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
+- **Prompt envoyé** : « Quelle est la différence entre `include` et `require`, et quand est-ce que je dois utiliser l'un ou l'autre ? »
+- **Réponse retenue** : Les deux insèrent et exécutent un fichier PHP. La différence est le comportement en cas de fichier introuvable : `include` émet un avertissement (`Warning`) et continue l'exécution ; `require` déclenche une erreur fatale (`Fatal error`) et stoppe le script. On utilise `require` (ou `require_once`) pour les fichiers indispensables (`inc/db.php`, fonctions, config) et `include` pour les fragments optionnels.
 - **Réponse rejetée ou modifiée** :
 - **Vérification effectuée** :
-- **Apprentissage** :
+- **Apprentissage** : *(à compléter)*
+
+### Échange n° 4
+
+- **Partie / niveau** : Partie 5 (factorisation avec `include`/`require`), niveau 2 (semi-guidé)
+- **Essai seul avant le prompt** :
+- **Prompt envoyé** : « Peux-tu m'expliquer encore plus sur cette partie là, où le titre change et l'intérêt de ce code : `$titre = 'Équipements'; $pageActive = 'list'; require __DIR__ . '/inc/header.php';` »
+- **Réponse retenue** : En PHP, un fichier inclus avec `require` partage les mêmes variables que la page appelante. Définir `$titre` et `$pageActive` avant le `require` permet d'utiliser **un seul** `inc/header.php` pour tout le site tout en changeant dynamiquement la balise `<title>` (affichée dans l'onglet du navigateur) et le lien `active` de la barre de navigation. Rôle de `__DIR__` pour un chemin absolu fiable, et rappel des limites de ce partage implicite de variables (fragile si une variable est oubliée ou renommée).
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** : *(à compléter)*
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
