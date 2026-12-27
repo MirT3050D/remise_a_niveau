@@ -4,7 +4,7 @@
 | ---------------------------------------------- | ---------------------- |
 | **Numéro ETU**                                 | ETU003132              |
 | **Système** (Windows, macOS, Linux et version) | Windows 11             |
-| **&#xA0;Méthode d'installation**               | XAMPP (`C:\xampp\php`) |
+| **Méthode d'installation**                     | XAMPP (`C:\xampp\php`) |
 | **Durée de l'installation**                    | 0 (Déjà présente)      |
 
 ## Résultats des tests
