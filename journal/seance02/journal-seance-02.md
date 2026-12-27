@@ -170,6 +170,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** :
 - **Apprentissage** : *(à compléter)*
 
+### Échange n° 8
+
+- **Partie / niveau** : Partie 4 / Partie 7 (défi A retour de prêt), débogage `formulaire.php` et `detail.php`
+- **Essai seul avant le prompt** : Soupçon d'un bug d'auto-incrément dans `savePret()` car `$prets[$i]['id']` restait toujours à `4` dans `detail.php`.
+- **Prompt envoyé** : « Est-ce que tu peux vérifier la fonction `savePret` dans `formulaire.php`, je pense qu'il y a une erreur d'insertion d'ID, car à chaque fois l'id du prêt reste 4. »
+- **Réponse retenue** : Le problème ne vient pas de `savePret()` mais de la requête SQL dans `detail.php` : `SELECT * FROM prets JOIN equipements ...` retourne deux colonnes nommées `id`. En mode `FETCH_ASSOC`, la deuxième (`equipements.id`, ex. `4`) écrase la première (`prets.id`). Correction : lister les colonnes ou utiliser un alias (`prets.id AS pret_id`) et utiliser `$prets[$i]['pret_id']`. Remarques complémentaires sur `formulaire.php` (requête préparée, transaction avec le même `$pdo`, `$check_email === false`, `exit;` après `header()`).
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** : *(à compléter)*
+
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---

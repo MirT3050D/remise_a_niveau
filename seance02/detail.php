@@ -3,11 +3,16 @@ require __DIR__ . '/inc/db.php';
 function getPret(int $id)
 {
     $pdo = connecter();
-    $sql = 'SELECT * FROM prets JOIN equipements ON prets.equipement_id = equipements.id WHERE equipement_id = ' . $id . ' ORDER BY prets.date_sortie DESC';
-    // echo ("<br>" . $sql . "<br>");
-    $pret = $pdo->query($sql)->fetchall();
-    // var_dump($pret);
-    return $pret;
+    $stmt = $pdo->prepare('
+    SELECT prets.*, prets.id AS pret_id,
+           equipements.reference, equipements.designation, equipements.etat
+    FROM prets
+    JOIN equipements ON prets.equipement_id = equipements.id
+    WHERE equipement_id = ?
+    ORDER BY prets.date_sortie DESC
+');
+    $stmt->execute([$id]);
+    return $stmt->fetchAll();
 }
 
 function checkIentifiant(int $id)
@@ -26,6 +31,7 @@ if (!checkIentifiant((int) $id)) {
     http_response_code(404);
 } else {
     $prets = getPret($id);
+    var_dump($prets);
     ?>
 
     <?php
@@ -106,7 +112,23 @@ if (!checkIentifiant((int) $id)) {
                             <img src="icons/arrow-right-short.svg" alt="1">
                         </td>
                         <td><?php echo ($prets[$i]["date_retour_prevue"]); ?></td>
-                        <td class="text-sucess"><?php echo ($prets[$i]["date_retour_effective"]); ?></td>
+                        <?php
+                        if ($prets[$i]["date_retour_effective"] != null) {
+                            ?>
+                            <td class="text-success"><?php echo ($prets[$i]["date_retour_effective"]); ?></td>
+                            <?php
+                        } else {
+                            ?>
+                            <td>
+                                <form action="retour.php" method="post">
+                                    <input type="submit" value="Enregistrer le retour">
+                                    <input type="hidden" name="pret" value="<?php echo ($prets[$i]['pret_id']) ?>">
+                                    <input type="hidden" name="equipement" value="<?php echo ($prets[0]['equipement_id']) ?>">
+                                </form>
+                            </td>
+                            <?php
+                        }
+                        ?>
                     </tr>
                     <?php
                 }
