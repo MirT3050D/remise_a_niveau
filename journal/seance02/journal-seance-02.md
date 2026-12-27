@@ -5,7 +5,7 @@
 | **Numéro ETU**                | ETU003132                                      |
 | **Nom et prénom**             | RAHAJARIJAONA Mir                              |
 | **Date**                      | 22/12/2026                                     |
-| **Durée réelle**              |                                                |
+| **Durée réelle**              | 6H                                             |
 | **Dépôt public**              | <https://github.com/MirT3050D/remise_a_niveau> |
 | **Chemin de ce journal**      | `journal/seance-02/journal-seance-02.md`       |
 | **Dernier commit**            |                                                |
