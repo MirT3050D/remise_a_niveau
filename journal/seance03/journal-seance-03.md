@@ -139,6 +139,126 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée (documentation, test, relecture du code)** :
 - **Apprentissage (une phrase, avec vos mots)** : *(à compléter)*
 
+### Échange n° 6
+
+- **Partie / niveau** : Partie 2 (2.3 `public/index.php` et `src/actions.php`), niveau 1 (guidé)
+- **Essai seul avant le prompt (durée, résultat)** : `public/index.php` contient encore le code d'observation de la Partie 1.1 ; incompréhension sur la consigne « compléter les trous », le rôle de `actions.php` et la syntaxe d'inclusion.
+- **Prompt envoyé** : « J'ai des questions concernant le 2.3 : 1. Il y a compléter les trous, mais je ne trouve rien à compléter dans `index.php`. 2. Que fait vraiment `actions.php` ? 3. Et par 'inclus', si j'ai raison, c'est `required_DIR` ? »
+- **Réponse retenue (résumé)** : (1) « Compléter les trous » désigne ceux de 2.1 (`routes.php`) et 2.2 (`router.php`) ; dans `public/index.php` il faut remplacer le code de 1.1 par le chargement des fichiers et l'appel à `repartir()`. (2) `src/actions.php` regroupe les fonctions déclenchées par les routes (provisoires en P2 avec un simple `echo`, puis vraie logique métier + SQL + appel à `vue()` en P3). (3) La syntaxe exacte est `require __DIR__ . '/../src/...'` (et `$routes = require ...` pour récupérer le tableau retourné par `routes.php`).
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** : *(à compléter)*
+
+### Échange n° 7
+
+- **Partie / niveau** : Partie 2 (2.3 `routes.php`, `actions.php`, `public/index.php`), niveau 1 (guidé)
+- **Essai seul avant le prompt (durée, résultat)** : Vérification de la séparation des rôles entre `routes.php`, `actions.php` et `public/index.php`.
+- **Prompt envoyé** : « 1. Je dois ajouter toutes les fonctions correspondant à toutes les actions dans `routes.php` ? 2. Mis à part l'inclusion, est-ce qu'il y a d'autres choses que je dois mettre dans `index.php` ? »
+- **Réponse retenue (résumé)** : (1) Non : `routes.php` retourne uniquement le tableau des routes ; les 6 fonctions vont dans `src/actions.php`. (2) Non : en plus des `require` et de `$routes = require ...`, `public/index.php` ne contient que l'appel `repartir($_SERVER['REQUEST_METHOD'], chemin_courant(), $routes);` (aucune logique métier, ni SQL, ni HTML).
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** : *(à compléter)*
+
+### Échange n° 8
+
+- **Partie / niveau** : Partie 3 (`src/helpers.php` et migration `actions.php` / `templates/`), niveau 2 (semi-guidé)
+- **Essai seul avant le prompt (durée, résultat)** : Lecture du cahier des charges de la Partie 3 ; besoin de clarifier le rôle exact des 7 fonctions de `helpers.php` et la manière de migrer les anciennes pages.
+- **Prompt envoyé** : « Dans le cahier des charges de la partie 03, peux-tu m'expliquer plus en détails ce qu'on attend, plus précisément sur chaque fonction de `helpers.php`. Et une autre question, donc je dois modifier tout le contenu de chaque page `.php` déjà réalisée car je ne peux plus y mettre la logique ? »
+- **Réponse retenue (résumé)** : Détail des 7 fonctions de `src/helpers.php` : `e()`, `classe_etat()`, `url()`, `vue()` (avec `extract`, `ob_start`, `ob_get_clean` puis `layout.php`), `rediriger()`, `erreur()`, `chemin_courant()`. Explication de la migration : on ne réécrit pas tout, on découpe chaque ancienne page en deux — la logique/SQL va dans `src/actions.php` et le HTML pur (avec `url()` et `e()`) va dans `templates/*.php`.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** : *(à compléter)*
+
+### Échange n° 9
+
+- **Partie / niveau** : Partie 3 (`src/helpers.php`), niveau 2 (semi-guidé)
+- **Essai seul avant le prompt (durée, résultat)** : Fonction `e()` déjà présente dans `inc/db.php` (séance 2), à déplacer dans `helpers.php`.
+- **Prompt envoyé** : « Est-ce que tu peux m'écrire la fonction `e()` dans `helper.php` ? »
+- **Réponse retenue (résumé)** : Ajout de la fonction `e(?string $texte): string` (utilisant `htmlspecialchars($texte ?? '', ENT_QUOTES, 'UTF-8')`) dans `seance03/scr/helpers.php`. Rappel de supprimer le doublon dans `src/db.php` s'il y est encore.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** : *(à compléter)*
+
+### Échange n° 10
+
+- **Partie / niveau** : Partie 3 (`src/helpers.php`), niveau 2 (semi-guidé)
+- **Essai seul avant le prompt (durée, résultat)** : Définition du besoin : `classe_etat()` doit retourner la classe Bootstrap de couleur selon l'état.
+- **Prompt envoyé** : « Maintenant, la fonction `classe_etat()`, elle doit retourner badge-couleur selon l'état »
+- **Réponse retenue (résumé)** : Ajout de `classe_etat(string $etat): string` avec `match` dans `seance03/scr/helpers.php`, retournant `text-bg-info`, `text-bg-warning`, `text-bg-danger` (ou `text-bg-secondary` par défaut) pour être utilisée dans `<span class="badge <?= classe_etat($eq['etat']) ?>">`.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** : *(à compléter)*
+
+### Échange n° 11
+
+- **Partie / niveau** : Partie 3 (`src/helpers.php` — fonction `url()`), niveau 2 (semi-guidé)
+- **Essai seul avant le prompt (durée, résultat)** : Difficulté à comprendre l'intérêt et le fonctionnement de `url()`.
+- **Prompt envoyé** : « Maintenant, peux-tu juste écrire dans la fenêtre de prompt la fonction `url()` et me l'expliquer, car je ne comprends pas vraiment »
+- **Réponse retenue (résumé)** : Présentation de `url(string $chemin): string` (`return '/' . ltrim($chemin, '/');` ou avec une base si le projet est dans un sous-dossier) et explication de son intérêt : garantir un chemin propre qui commence par un seul `/`, centraliser la construction des liens (`href`, `action` de formulaire, redirections) et ne jamais écrire d'adresse `.php` en dur dans les gabarits.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** : *(à compléter)*
+
+### Échange n° 12
+
+- **Partie / niveau** : Partie 3 (`src/helpers.php` — fonction `rediriger()`), niveau 2 (semi-guidé)
+- **Essai seul avant le prompt (durée, résultat)** : Blocage sur la syntaxe d'envoi de l'en-tête HTTP de redirection.
+- **Prompt envoyé** : « Et pour la fonction `rediriger`, je bloque sur l'envoi de l'en-tête HTTP »
+- **Réponse retenue (résumé)** : Utilisation de `header('Location: ' . url($chemin));` suivi de `exit;` (type de retour `never`). Rappel que `header()` doit toujours être appelée avant tout affichage (`echo`, HTML).
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** : *(à compléter)*
+
+### Échange n° 13
+
+- **Partie / niveau** : Partie 3 (`src/helpers.php` — fonction `vue()`), niveau 2 (semi-guidé)
+- **Essai seul avant le prompt (durée, résultat)** : Difficulté à visualiser le fonctionnement de `extract`, `ob_start` et `ob_get_clean` dans `vue()`.
+- **Prompt envoyé** : « Pour `vue`, j'aimerais que tu me donnes la fonction, mais que tu m'expliques avec un exemple, car je ne comprends pas encore vraiment »
+- **Réponse retenue (résumé)** : Fonction `vue(string $gabarit, array $donnees = [], string $titre = ''): void` expliquée avec un exemple concret pas à pas (`action_liste()` → `extract` crée `$equipements` → `ob_start` capture `templates/liste.php` → `ob_get_clean` met le HTML dans `$contenu` → `templates/layout.php` affiche le squelette commun avec `<?= $contenu ?>`).
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** : *(à compléter)*
+
+### Échange n° 14
+
+- **Partie / niveau** : Partie 3 (`src/helpers.php` — fonction `vue()`), niveau 2 (semi-guidé)
+- **Essai seul avant le prompt (durée, résultat)** : Vérification de la compréhension du paramètre `$gabarit`.
+- **Prompt envoyé** : « `$gabarit` c'est donc la page cible ? »
+- **Réponse retenue (résumé)** : Confirmation : `$gabarit` est le nom (sans `.php`) du fichier template dans `templates/` à injecter dans `layout.php` (ex. `'liste'` → `templates/liste.php`, `'detail'` → `templates/detail.php`, `'erreur'` → `templates/erreur.php`).
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** : *(à compléter)*
+
+### Échange n° 15
+
+- **Partie / niveau** : Partie 3 (`src/helpers.php` — fonction `erreur()`), niveau 2 (semi-guidé)
+- **Essai seul avant le prompt (durée, résultat)** : Principe compris, demande du snippet pour gagner du temps.
+- **Prompt envoyé** : « Maintenant, `erreur()`, celle-ci, je comprends mais juste pour gagner du temps »
+- **Réponse retenue (résumé)** : Snippet de `erreur(int $code, string $message): never` appelant `http_response_code($code)`, `vue('erreur', ['code' => $code, 'message' => $message], "Erreur $code")` et `exit;`.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** : *(à compléter)*
+
+### Échange n° 16
+
+- **Partie / niveau** : Partie 3 (migration complète `actions.php` + `templates/*.php`), niveau 2 (semi-guidé)
+- **Essai seul avant le prompt (durée, résultat)** : Fonctions utilitaires de `helpers.php`, `config.php`, `db.php`, `routes.php`, `router.php` et `public/index.php` déjà mises en place.
+- **Prompt envoyé** : « Maintenant, est-ce que tu peux déplacer la logique présente dans les fichiers PHP dans `templates/` et les mettre dans `actions.php` ? »
+- **Réponse retenue (résumé)** : Migration de toute la logique métier/SQL/validation/transactions vers `scr/actions.php` (`action_accueil`, `action_liste`, `action_detail`, `action_formulaire`, `action_enregistrer`, `action_retour`). Transformation de `templates/list.php`, `templates/detail.php` et `templates/formulaire.php` en gabarits HTML purs (sans `connecter()`, `$_GET` ni `$_POST`, avec `url()`, `e()`, `classe_etat()`). Création de `templates/layout.php`, `templates/accueil.php` et `templates/erreur.php`. Signalement du dossier `scr/` à renommer en `src/` car `public/index.php` inclut `../src/...`.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : Vérification syntaxique `php -l` sur tous les fichiers modifiés/créés.
+- **Apprentissage (une phrase, avec vos mots)** : *(à compléter)*
+
+### Échange n° 17
+
+- **Partie / niveau** : Partie 3 (`templates/layout.php`), niveau 2 (semi-guidé)
+- **Essai seul avant le prompt (durée, résultat)** : Question de compréhension sur le contenu et le rôle de `templates/layout.php`.
+- **Prompt envoyé** : « Qu'est-ce qu'il y a exactement dans `layout.php`, et à quoi est-ce qu'elle sert ? »
+- **Réponse retenue (résumé)** : `templates/layout.php` contient tout le squelette HTML commun à chaque page (`<!DOCTYPE>`, `<head>`, `<title>`, Bootstrap CSS, `<header>`/`<nav>` avec lien actif via `chemin_courant()`, `<footer>`, `<script>` Bootstrap) et un emplacement `<?= $contenu ?>` au milieu où `vue()` injecte le gabarit de la page demandée. Il remplace à la fois `inc/header.php` et `inc/footer.php` de la séance 2.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** : *(à compléter)*
+
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
