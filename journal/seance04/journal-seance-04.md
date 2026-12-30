@@ -1,15 +1,15 @@
 # Journal de la séance 4 : MVC fait maison
 
-| | |
-|---|---|
-| **Numéro ETU** |  |
-| **Nom et prénom** |  |
-| **Date** |  |
-| **Durée réelle** | |
-| **Dépôt public** |  |
-| **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** | |
-| **Système et version de PHP** |  |
+|                               |                                                 |
+| ----------------------------- | ----------------------------------------------- |
+| **Numéro ETU**                | ETU003132                                       |
+| **Nom et prénom**             | RAHAJARIJAONA Mir                               |
+| **Date**                      | 30/12/2026                                      |
+| **Durée réelle**              |                                                 |
+| **Dépôt public**              | <https://github.com/MirT3050D/remise_a_niveau/> |
+| **Chemin de ce journal**      | `journal/seance-04/journal-seance-04.md`        |
+| **Dernier commit**            |                                                 |
+| **Système et version de PHP** | Windows 10 PHP 8.2.12                           |
 
 ---
 
@@ -17,13 +17,13 @@
 
 Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (je pourrais l'enseigner).
 
-| Compétence | 1 | 2 | 3 | 4 |
-|---|---|---|---|---|
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Compétence                                                | 1 | 2 | 3 | 4 |
+| --------------------------------------------------------- | --- | --- | --- | --- |
+| Écrire une classe PHP (méthodes, propriétés, `static`)    | ☐ | ☐ | ☒ | ☐ |
+| Utiliser les espaces de noms et le chargement automatique | ☒ | ☐ | ☐ | ☐ |
+| Séparer modèle, vue et contrôleur                         | ☐ | ☐ | ☒ | ☐ |
+| Écrire un test automatisé simple                          | ☐ | ☒ | ☐ | ☐ |
+| Expliquer une règle de dépendance entre couches           | ☐ | ☒ | ☐ | ☐ |
 
 Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit traiter.
 
@@ -31,26 +31,26 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 ## 2. Journal des étapes
 
-| Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
-|---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
-| | 6 | | | |
+| Heure | Partie | Actions réalisées                                         | Difficulté rencontrée                                                                                                                           | Solution trouvée                                                                                                                                                               |
+| ----- | ------ | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 12:30 | 1      | Créer les fonctions avec leurs requette SQL corespondante | Connaitre la strucutre de la table equipement La différence entre fetchAll() et fetch() Trouver la bonne requette SQL pour al dernière fonction | Ouvrir le Shell SQLITE et executer schema.equipements Faire une recherche google sur la différence Contruire d'abord une première requette et demandé à l'IA si elle est juste |
+|       | 2      |                                                           |                                                                                                                                                 |                                                                                                                                                                                |
+|       | 3      |                                                           |                                                                                                                                                 |                                                                                                                                                                                |
+|       | 4      |                                                           |                                                                                                                                                 |                                                                                                                                                                                |
+|       | 5      |                                                           |                                                                                                                                                 |                                                                                                                                                                                |
+|       | 6      |                                                           |                                                                                                                                                 |                                                                                                                                                                                |
 
 ### Questions posées par le TP
 
-**Partie 1 : que signifie `static` devant une méthode ? Pourquoi la connexion est-elle conservée dans une propriété statique ? Quelle différence entre `self::` et `$this->` ?**
+**Partie 1 : que signifie&#x20;**`static`**&#x20;devant une méthode ? Pourquoi la connexion est-elle conservée dans une propriété statique ? Quelle différence entre&#x20;**`self::`**&#x20;et&#x20;**`$this->`**&#x20;?**
 
-> Réponse :
+> Réponse : static signifie que la fonciton n'est pas rattaché  la classe , et qu'elle n'a pas beosin d'une instance de la classe pour l'appeller. <br />$this-> ramène à attrbitu de la classe, alors que self ramène à la classe elle même
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
-> Réponse :
+> Réponse : Il l'appelle au moment où on appelle la classe, c'est à dire avec un lazy loading. Il ne pourra alors pas retrouver la classe
 
-**Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
+**Partie 3 : pourquoi la méthode&#x20;**`erreur()`**&#x20;du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
 > Réponse :
 
@@ -66,13 +66,13 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 ## 3. Résultats de `php tests/modeles.php` et audit des dépendances (partie 5)
 
-| Test | Résultat observé | Conforme à l'attendu ? |
-|---|---|---|
-| Nombre de vérifications écrites et nombre réussies | | |
-| `grep -rn "Database" app/Controllers app/Views` | | |
-| `grep -rnE "echo|<html|<div" app/Models` | | |
-| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | | |
-| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | | |
+| Test                                                        | Résultat observé                | Conforme à l'attendu ? |   |   |
+| ----------------------------------------------------------- | ------------------------------- | ---------------------- | --- | --- |
+| Nombre de vérifications écrites et nombre réussies          |                                 |                        |   |   |
+| `grep -rn "Database" app/Controllers app/Views`             |                                 |                        |   |   |
+| \`grep -rnE "echo                                           | \<html                          | \<div" app/Models\`    |   |   |
+| \`grep -rnE "$\_GET                                         | $\_POST" app/Models app/Views\` |                        |   |   |
+| Routes de la séance 3 conservées (codes 200, 404, 405, 302) |                                 |                        |   |   |
 
 ---
 
@@ -90,13 +90,15 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie / niveau** : 1 / 1 
+- **Essai seul avant le prompt (durée, résultat)** : 0mn 
+- **Prompt envoyé** : SELECT etat, count(id GROUP BY etat ) FROM équipements&#x20;
+
+  I don't know if you understand what am I trying to do here
+- **Réponse retenue (résumé)** : GROUP BY se met à la fin mais non dans count(), même si on peux mettre des conditions dans count()
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : relecture de la requette SQL
+- **Apprentissage (une phrase, avec vos mots)** : GROUP BY se met à la fin , et regroupe toutes les lignes qui ont le même BY \*\*\* très utile dans count()
 
 ### Échange n° 2
 
@@ -117,8 +119,8 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
-|---|---|---|---|
-| | | | |
+| ---------------------- | ------------- | ---------- | ---------------- |
+|                        |               |            |                  |
 
 ---
 
@@ -135,27 +137,27 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Rôle du modèle, de la vue et du contrôleur, en une phrase chacun**
 
-> 
+>
 
 **2. Deux règles de dépendance entre modèle, vue et contrôleur**
 
-> 
+>
 
 **3. Rôle du chargeur automatique et association d'une classe à un fichier**
 
-> 
+>
 
 **4. Pourquoi tester un modèle sans passer par le navigateur ?**
 
-> 
+>
 
-**5. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
+**5. Différence entre une méthode&#x20;**`static`**&#x20;et une méthode d'instance, avec un exemple de chaque dans l'application**
 
-> 
+>
 
 **6. Deux limites de ce MVC fait maison**
 
-> 
+>
 
 ---
 
@@ -166,20 +168,20 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
 - **Part du travail assistée par l'IA** (estimation en %) :
 - **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5)** :
-  1.
-  2.
-  3.
+  1\.
+  2\.
+  3\.
 - **Question à poser en début de séance 5** :
 
 ### Niveau perçu après la séance
 
-| Compétence | 1 | 2 | 3 | 4 |
-|---|---|---|---|---|
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
+| Compétence                                                | 1 | 2 | 3 | 4 |
+| --------------------------------------------------------- | --- | --- | --- | --- |
+| Écrire une classe PHP (méthodes, propriétés, `static`)    | ☐ | ☐ | ☐ | ☐ |
 | Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Séparer modèle, vue et contrôleur                         | ☐ | ☐ | ☐ | ☐ |
+| Écrire un test automatisé simple                          | ☐ | ☐ | ☐ | ☐ |
+| Expliquer une règle de dépendance entre couches           | ☐ | ☐ | ☐ | ☐ |
 
 ---
 
