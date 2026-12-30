@@ -31,14 +31,14 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 ## 2. Journal des étapes
 
-| Heure | Partie | Actions réalisées                                         | Difficulté rencontrée                                                                                                                           | Solution trouvée                                                                                                                                                               |
-| ----- | ------ | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 12:30 | 1      | Créer les fonctions avec leurs requette SQL corespondante | Connaitre la strucutre de la table equipement La différence entre fetchAll() et fetch() Trouver la bonne requette SQL pour al dernière fonction | Ouvrir le Shell SQLITE et executer schema.equipements Faire une recherche google sur la différence Contruire d'abord une première requette et demandé à l'IA si elle est juste |
-|       | 2      |                                                           |                                                                                                                                                 |                                                                                                                                                                                |
-|       | 3      |                                                           |                                                                                                                                                 |                                                                                                                                                                                |
-|       | 4      |                                                           |                                                                                                                                                 |                                                                                                                                                                                |
-|       | 5      |                                                           |                                                                                                                                                 |                                                                                                                                                                                |
-|       | 6      |                                                           |                                                                                                                                                 |                                                                                                                                                                                |
+| Heure | Partie | Actions réalisées                                         | Difficulté rencontrée                                                                                                                                          | Solution trouvée                                                                                                                                                                                                    |
+| ----- | ------ | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 21:30 | 1      | Créer les fonctions avec leurs requette SQL corespondante | Connaitre la strucutre de la table equipement La différence entre fetchAll() et fetch() Trouver la bonne requette SQL pour al dernière fonction                | Ouvrir le Shell SQLITE et executer schema.equipements Faire une recherche google sur la différence Contruire d'abord une première requette et demandé à l'IA si elle est juste                                      |
+| 22:01 | 2      | Créer l'autoloader et modifié index.php                   | Compréhension des fonctions du fichier autloader.php Compréhension du fonctionnnements d'autoloader pour compléter les trous Complétion du trou dans index.php | Effectuer une recherche sur internet concerant ces fonctions Demandé à l'IA si mon essaie était correcte , puis la corriger en cas d'erreur et expliquer le fonctionnement Demandé à l'IA après avoir testé en vain |
+|       | 3      |                                                           |                                                                                                                                                                |                                                                                                                                                                                                                     |
+|       | 4      |                                                           |                                                                                                                                                                |                                                                                                                                                                                                                     |
+|       | 5      |                                                           |                                                                                                                                                                |                                                                                                                                                                                                                     |
+|       | 6      |                                                           |                                                                                                                                                                |                                                                                                                                                                                                                     |
 
 ### Questions posées par le TP
 
@@ -102,15 +102,33 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie / niveau** : 2/1
+- **Essai seul avant le prompt (durée, résultat)** : 10 mn, algorithme pas conforme à la demande
+- **Prompt envoyé** : Alors là, pour être honnête je n'ai pas vraiment compris, j'ai juste fait comme ça parceque App avec la recherche collait bien,mais je ne sais pas trop pourquoi, est ce que tu peux m'expliquer pourqoi app, et pourquoi / et expliquer le fonction du autoloader
+- **Réponse retenue (résumé)** : Explication des fonctions et du fonctionnement global du fichier
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : Code sans erreur
+- **Apprentissage (une phrase, avec vos mots)** : J'iai appris le fonctionnement de start_with(), de str_replace , de l'utilité d'un autoloader et de la signification de \\\\
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+### Échange n° 1
+
+- **Partie / niveau** : 2 / 1 
+- **Essai seul avant le prompt (durée, résultat)** : 5mn, rien
+- **Prompt envoyé** : Bon, pareil pour celui de 2.2, alors ici, non seulement je ne connais pas la réponse, mais je ne comprends pas certaines choses
+
+  1\. Déjà, j'ai juste copié le contenu de router.php dans Router.php en la transformant en classe (je ne sais pas si c'est ce que je devrais faire, ou bien, j'ai pas suivi des instructions)
+
+  2\. Dans index.php, on fait appelle à un contructeur de Router
+
+  &#x20;  a. Je ne me souviens plus comment on crée un constructeur en php
+
+  &#x20;  b. pourquoi l'argument de ce dernier est comme cela
+
+  3\. Et que fait exactement router et index ici?
+- **Réponse retenue (résumé)** : Il fallait regarder plus artentivement le fichier pour remarquer que certain éléments déjà présente était la réponse même, et que le router a besoins de toutes les routes pour effectué sa tâche
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : Code sans erreur et fonctonnel
+- **Apprentissage (une phrase, avec vos mots)** : prendre le temps de bien analyser un fichier, l'utilisation d'un routeur
 
 ---
 

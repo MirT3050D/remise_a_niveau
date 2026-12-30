@@ -12,15 +12,15 @@ class Equipement
         return $stmt->fetch();
     }
 
-    public static function trous(string $recherche = '')
+    public static function tous(string $recherche = '')
     {
         $retour = [];
         if (empty($recherche)) {
-            $sql = "SELECT * FROM equipement ORDER BY reference";
+            $sql = "SELECT * FROM equipements ORDER BY reference";
             $stm = Database::connect()->query($sql);
             $retour = $stm->fetchAll();
         } else {
-            $sql = "SELECT * FROM equipement WHERE designation LIKE % :recherche % ORDER BY reference ";
+            $sql = "SELECT * FROM equipements WHERE designation LIKE % :recherche % ORDER BY reference ";
             $stm = Database::connect()->prepare($sql);
             $stm->execute([':recherche' => $recherche]);
             $retour = $stm->fetchAll();
@@ -30,7 +30,7 @@ class Equipement
     public static function disponibles()
     {
         $retour = [];
-        $sql = "SELECT * FROM equipement WHERE etat = :etat ";
+        $sql = "SELECT * FROM equipements WHERE etat = :etat ";
         $stm = Database::connect()->prepare($sql);
         $stm->execute([':etat' => "Disponible"]);
         $retour = $stm->fetchAll();
@@ -39,7 +39,7 @@ class Equipement
     public static function estDisponibles(int $id): bool
     {
         $retour = -1;
-        $sql = "SELECT * FROM equipement WHERE id = :id AND etat = :etat ";
+        $sql = "SELECT * FROM equipements WHERE id = :id AND etat = :etat ";
         $stm = Database::connect()->prepare($sql);
         $stm->execute([':etat' => "Disponible", ":id" => $id]);
         $retour = $stm->rowCount();

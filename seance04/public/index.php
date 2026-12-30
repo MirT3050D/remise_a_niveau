@@ -1,11 +1,10 @@
 <?php
-require __DIR__ . '/../src/config.php';
-require __DIR__ . '/../src/db.php';
-require __DIR__ . '/../src/helpers.php';
-require __DIR__ . '/../src/actions.php';
-require __DIR__ . '/../src/router.php';
+require __DIR__ . '/../config/config.php';
+require RACINE . '/app/autoload.php';
+require RACINE . '/app/helpers.php';
 
-$routes = require __DIR__ . '/../src/routes.php';
+use App\Core\Request;
+use App\Core\Router;
 
-repartir($_SERVER['REQUEST_METHOD'], chemin_courant(), $routes);
-ecrireLog($_SERVER['REQUEST_METHOD'], chemin_courant(), http_response_code(), LOG_FILE);
+$routeur = new Router(require RACINE . '/config/routes.php');
+$routeur->repartir(new Request());
