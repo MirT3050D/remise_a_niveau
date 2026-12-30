@@ -1,4 +1,5 @@
 <?php
+
 function repartir(string $methode, string $chemin, array $routes): void
 {
     $chemin_connu = false;
@@ -22,4 +23,12 @@ function repartir(string $methode, string $chemin, array $routes): void
         erreur(405, 'Méthode non autorisée pour cette adresse.');
     }
     erreur(404, 'Page introuvable.');
+}
+
+function ecrireLog(string $method, string $chemin, string $code, string $fichier)
+{
+    $date = date('Y-m-d H:i:s');
+    $line = sprintf("[%s], %s, '%s', %s\n", $date, $method, $chemin, $code);
+
+    file_put_contents($fichier, $line, FILE_APPEND | LOCK_EX);
 }

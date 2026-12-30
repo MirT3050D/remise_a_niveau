@@ -259,6 +259,46 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée (documentation, test, relecture du code)** :
 - **Apprentissage (une phrase, avec vos mots)** : *(à compléter)*
 
+### Échange n° 18
+
+- **Partie / niveau** : Partie 4 (tests du routeur et codes HTTP attendus), niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : Reprise de la séance après interruption ; besoin d'un récapitulatif et d'une explication de la colonne « Code attendu ».
+- **Prompt envoyé** : « Hey, j'aurais besoin que tu me rappelles un peu ce qu'on a déjà fait jusqu'ici. Je suis actuellement à la partie 4, et je ne comprends pas le "code attendu". »
+- **Réponse retenue (résumé)** : Récapitulatif des Parties 1 à 3 déjà terminées (`public/index.php`, `src/config.php`, `src/db.php`, `src/helpers.php`, `src/routes.php`, `src/router.php`, `src/actions.php`, `templates/*.php`). Explication que « code attendu » désigne le **code de statut HTTP** (`200`, `404`, `405`, `409`…) que le serveur doit théoriquement renvoyer pour chaque requête, avec le tableau des 9 cas de test et comment les vérifier via `curl -i`.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** : *(à compléter)*
+
+### Échange n° 19
+
+- **Partie / niveau** : Partie 4 (tests du routeur sous Windows PowerShell), niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : Exécution de `curl -i http://localhost:8000/equipements/3` ; PowerShell a lancé `Invoke-WebRequest` et demandé les paramètres de la cmdlet.
+- **Prompt envoyé** : « C'est normal qu'après avoir exécuté `curl -i http://localhost:8000/equipements/3`, il me demande ensuite l'URI ? »
+- **Réponse retenue (résumé)** : Sous Windows PowerShell 5.1, `curl` est un alias de `Invoke-WebRequest`, qui ne reconnaît pas l'option `-i`. Il faut utiliser `curl.exe` explicitement : `curl.exe -i http://localhost:8000/equipements/3` (et `curl.exe -i -X POST http://localhost:8000/equipements`).
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** : *(à compléter)*
+
+### Échange n° 20
+
+- **Partie / niveau** : Outils SQLite (PHP PDO / terminal), niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : Oubli des commandes pour exécuter du SQL sur SQLite.
+- **Prompt envoyé** : « Comment on fait déjà pour exécuter des commandes SQL pour sqlite ? »
+- **Réponse retenue (résumé)** : Rappel des 3 méthodes : (1) en PHP avec PDO (`exec`, `query`, `prepare`/`execute`), (2) réinitialiser la base via `php init.php`, (3) depuis le terminal avec `sqlite3 data/pret.sqlite` ou une commande `php -r`.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** : *(à compléter)*
+
+### Échange n° 21
+
+- **Partie / niveau** : Partie 5 (expérience : exposer la base dans `public/`), niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : Incompréhension de l'objectif et du déroulement des deux tests de la Partie 5.
+- **Prompt envoyé** : « Je ne comprends pas trop sur la partie 5 : Relancez le serveur, puis ouvrez `http://localhost:8000/pret.sqlite` dans le navigateur... Essayez d'obtenir `/src/db.php`, `/templates/layout.php` et `/data/pret.sqlite`. »
+- **Réponse retenue (résumé)** : Explication de l'expérience : le serveur web (`-t public`) sert directement tout fichier existant dans `public/`. Si `pret.sqlite` est dans `public/`, n'importe qui peut télécharger la base entière (code `200 OK`, fuite de toutes les données : noms, e-mails, prêts…). À l'inverse, `src/db.php`, `templates/layout.php` et `data/pret.sqlite` sont **hors de `public/`** : le serveur ne les expose pas et renvoie **`404`** (via le routeur). Règle d'architecture : tout fichier sensible (code source, configuration, mots de passe, base de données) doit rester **hors du dossier public**.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** : *(à compléter)*
+
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---

@@ -1,13 +1,15 @@
 <?php
-require __DIR__ . '/inc/db.php';
-function rendre_disponible(int $equipement)
+require __DIR__ . '/src/db.php';
+function rendre_disponible()
 {
     $pdo = connecter();
-    $sql = 'UPDATE equipements SET etat = "Disponible" WHERE id = ?';
+    $sql = 'SELECT * FROM prets';
     $stmt = $pdo->prepare($sql);
-    $stmt->execute([$equipement]);
+    $stmt->execute();
     $stmt->fetchAll();
+    var_dump($stmt);
 }
+rendre_disponible();
 function rendre(int $pret, int $equipement)
 {
     $pdo = connecter();
